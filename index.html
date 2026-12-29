@@ -5,396 +5,319 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>52-Week Money Challenge | Target Rp9.750.000</title>
     <style>
-        /* Reset & Base Styles */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         :root {
-            --bg-page: #FDF8F3;
-            --bg-card: #FFFFFF;
-            --bg-subtle: #F7EFE6;
-            --text-main: #4A3535;
-            --text-muted: #8C7070;
-            --border: #EBDED3;
-            --outline: #6B4F4F;
-            --amber-light: #FDE68A;
-            --amber-main: #F59E0B;
-            --amber-dark: #B45309;
-            --navy: #1E3A8A;
-            --red-stitch: #DC2626;
-            --pink-soft: #FCE7F3;
-            --pink-blush: #F9A8D4;
-            --danger: #DC2626;
-            --danger-hover: #B91C1C;
-            --radius-xl: 26px;
-            --radius-lg: 18px;
-            --radius-md: 14px;
-            --shadow-sm: 0 4px 14px rgba(107, 79, 79, 0.06);
+            --bg-page: #FDF8F3; --bg-card: #FFFFFF; --bg-subtle: #F7EFE6;
+            --text-main: #4A3535; --text-muted: #8C7070; --border: #EBDED3;
+            --outline: #6B4F4F; --amber-dark: #B45309; --danger: #DC2626;
+            --danger-hover: #B91C1C; --radius-xl: 26px; --radius-lg: 18px;
+            --radius-md: 14px; --shadow-sm: 0 4px 14px rgba(107, 79, 79, 0.06);
             --shadow-md: 0 14px 32px rgba(107, 79, 79, 0.12);
         }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.45;
-            min-height: 100vh;
-            padding: 16px 14px 48px;
-            overflow-x: hidden;
+            background-color: var(--bg-page); color: var(--text-main);
+            line-height: 1.45; min-height: 100vh; padding: 16px 14px 48px; overflow-x: hidden;
         }
-
-        .container {
-            max-width: 920px;
-            margin: 0 auto;
-        }
-
-        /* Header */
-        .app-header {
-            text-align: center;
-            margin-bottom: 16px;
-        }
-
-        .app-title {
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: var(--text-main);
-        }
-
-        .app-subtitle {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* Hero Card */
+        .container { max-width: 920px; margin: 0 auto; }
+        .app-header { text-align: center; margin-bottom: 16px; }
+        .app-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+        .app-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
         .hero-card {
-            background-color: var(--bg-card);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-xl);
-            padding: 18px 16px 22px;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 16px;
+            background-color: var(--bg-card); border: 1.5px solid var(--border);
+            border-radius: var(--radius-xl); padding: 18px 16px 22px;
+            box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+            align-items: center; margin-bottom: 16px;
         }
-
-        /* Piggy Bank Stage */
-        .piggy-stage {
-            position: relative;
-            width: 280px;
-            max-width: 100%;
-            height: 270px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            user-select: none;
-        }
-
-        .piggy-svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-            filter: drop-shadow(0 12px 18px rgba(107, 79, 79, 0.1));
-        }
-
-        /* Coin Drop Animation Layer */
-        .coin-drop-layer {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 64px;
-            height: 120px;
-            pointer-events: none;
-            z-index: 20;
-        }
-
+        .piggy-stage { position: relative; width: 280px; max-width: 100%; height: 270px; display: flex; align-items: center; justify-content: center; user-select: none; }
+        .piggy-svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 12px 18px rgba(107, 79, 79, 0.1)); }
+        .coin-drop-layer { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 64px; height: 120px; pointer-events: none; z-index: 20; }
         .falling-coin {
-            position: absolute;
-            left: 50%;
-            top: -8px;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
+            position: absolute; left: 50%; top: -8px; width: 30px; height: 30px; border-radius: 50%;
             background: radial-gradient(circle at 35% 35%, #FEF3C7, #F59E0B 68%, #B45309 100%);
-            border: 2px solid #FDE68A;
-            box-shadow: 0 4px 10px rgba(180, 83, 9, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            font-weight: 800;
-            color: #78350F;
+            border: 2px solid #FDE68A; box-shadow: 0 4px 10px rgba(180, 83, 9, 0.35);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: 800; color: #78350F;
             animation: coinDrop 0.78s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
-
         @keyframes coinDrop {
-            0% {
-                transform: translate(-50%, -26px) scale(0.85) rotate(0deg);
-                opacity: 1;
+            0% { transform: translate(-50%, -26px) scale(0.85) rotate(0deg); opacity: 1; }
+            65% { transform: translate(-50%, 60px) scale(1) rotate(360deg); opacity: 1; }
+            82% { transform: translate(-50%, 48px) scale(1.04) rotate(420deg); opacity: 1; }
+            100% { transform: translate(-50%, 74px) scale(0.6) rotate(500deg); opacity: 0; }
+        }
+        .stats-below { width: 100%; max-width: 420px; text-align: center; margin-top: 6px; padding: 14px 16px; background-color: var(--bg-subtle); border: 1.5px solid var(--border); border-radius: var(--radius-lg); }
+        .stat-total { font-size: 19px; font-weight: 800; }
+        .stat-meta { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+        .stat-percent { color: var(--amber-dark); background-color: #FEF3C7; padding: 2px 10px; border-radius: 999px; border: 1px solid #FDE68A; }
+        .stat-divider { width: 4px; height: 4px; border-radius: 50%; background-color: #D6C3B8; }
+        .progress-track { width: 100%; height: 9px; background-color: #EBDED3; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #FCD34D, #F59E0B, #D97706); border-radius: 999px; transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .actions-row { width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 14px; }
+        .btn { border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; border-radius: var(--radius-md); padding: 12px 16px; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.12s ease, background-color 0.15s ease; }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary { background-color: var(--outline); color: #FFFFFF; }
+        .btn-outline { background-color: var(--bg-card); color: var(--text-muted); border: 1.5px solid var(--border); }
+        .filter-bar { background-color: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+        .filter-tab { border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 700; padding: 9px 8px; border-radius: 12px; cursor: pointer; }
+        .filter-tab.active { background-color: var(--outline); color: #FFFFFF; }
+        .grid-wrapper { background-color: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius-xl); padding: 14px; box-shadow: var(--shadow-sm); }
+        .checklist-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        @media (min-width: 540px) { .checklist-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 780px) { .checklist-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+        .week-card { appearance: none; -webkit-appearance: none; width: 100%; background-color: #FCF9F5; border: 2px solid var(--border); border-radius: 16px; padding: 12px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+        .week-card:active { transform: scale(0.96); }
+        .week-card.checked { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border-color: #F59E0B; box-shadow: 0 3px 10px rgba(245, 158, 11, 0.18); }
+        .week-card.highlight { animation: cardPulse 0.85s ease 2; }
+        @keyframes cardPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); } 50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); } }
+        .card-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .week-label { font-size: 11px; font-weight: 800; color: var(--text-muted); }
+        .week-card.checked .week-label { color: #92400E; }
+        .check-circle { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #D6C3B8; display: flex; align-items: center; justify-content: center; background-color: #FFFFFF; }
+        .week-card.checked .check-circle { background-color: #D97706; border-color: #B45309; color: #FFFFFF; }
+        .amount-text { font-size: 15px; font-weight: 800; color: var(--text-main); }
+        .week-card.checked .amount-text { color: #78350F; text-decoration: line-through; text-decoration-color: rgba(146, 64, 14, 0.55); }
+        .empty-state { text-align: center; padding: 36px 12px; font-size: 14px; font-weight: 600; color: var(--text-muted); display: none; }
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background-color: var(--outline); color: #FFFFFF; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 50; white-space: nowrap; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .modal-backdrop { position: fixed; inset: 0; background-color: rgba(74, 53, 53, 0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
+        .modal-backdrop.open { display: flex; }
+        .modal-box { background-color: #FFFFFF; border-radius: 22px; padding: 22px 20px; width: 100%; max-width: 340px; text-align: center; box-shadow: var(--shadow-md); border: 1.5px solid var(--border); }
+        .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+        .modal-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+        .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn-danger { background-color: var(--danger); color: #FFFFFF; }
+        .btn-neutral { background-color: var(--bg-subtle); color: var(--text-main); }
+        .liquid-wave-path { animation: waveSlide 4.8s linear infinite; }
+        @keyframes waveSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-160px); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1 class="app-title">52-Week Money Challenge</h1>
+            <p class="app-subtitle">Target Rp9.750.000 &bull; Pembulatan ke atas kelipatan Rp5.000</p>
+        </header>
+        <section class="hero-card">
+            <div class="piggy-stage">
+                <div id="coinDropLayer" class="coin-drop-layer"></div>
+                <svg class="piggy-svg" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" aria-label="Celengan babi baseball kawaii transparan">
+                    <defs>
+                        <clipPath id="chubbyPigClip">
+                            <path d="M160,68 C108,68 74,102 72,148 C64,174 60,206 72,232 C84,260 120,274 160,274 C200,274 236,260 248,232 C260,206 256,174 248,148 C246,102 212,68 160,68 Z" />
+                        </clipPath>
+                        <linearGradient id="glassBodyGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82" />
+                            <stop offset="50%" stop-color="#FFF9F5" stop-opacity="0.45" />
+                            <stop offset="100%" stop-color="#FCE7F3" stop-opacity="0.42" />
+                        </linearGradient>
+                        <linearGradient id="goldLiquidGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FDE047" stop-opacity="0.88" />
+                            <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.92" />
+                            <stop offset="100%" stop-color="#D97706" stop-opacity="0.95" />
+                        </linearGradient>
+                        <pattern id="jerseyStripe" width="12" height="12" patternUnits="userSpaceOnUse">
+                            <line x1="6" y1="0" x2="6" y2="12" stroke="#1E3A8A" stroke-width="1.3" stroke-opacity="0.32" />
+                        </pattern>
+                    </defs>
+                    <ellipse cx="160" cy="276" rx="84" ry="12" fill="#EBDED3" opacity="0.65" />
+                    <path d="M96,94 C78,66 56,74 62,102 C66,118 82,126 98,118 Z" fill="#FCE7F3" stroke="#6B4F4F" stroke-width="3.2" stroke-linejoin="round" />
+                    <path d="M89,97 C78,81 69,86 72,101 C74,108 82,113 90,109 Z" fill="#F9A8D4" opacity="0.72" />
+                    <path d="M224,94 C242,66 264,74 258,102 C254,118 238,126 222,118 Z" fill="#FCE7F3" stroke="#6B4F4F" stroke-width="3.2" stroke-linejoin="round" />
+                    <path d="M231,97 C242,81 251,86 248,101 C246,108 238,113 230,109 Z" fill="#F9A8D4" opacity="0.72" />
+                    <path d="M70,180 C44,186 38,214 54,224 C66,232 82,218 82,202 Z" fill="#FCE7F3" stroke="#6B4F4F" stroke-width="3" stroke-linejoin="round" />
+                    <path d="M250,180 C276,186 282,214 266,224 C254,232 238,218 238,202 Z" fill="#FCE7F3" stroke="#6B4F4F" stroke-width="3" stroke-linejoin="round" />
+                    <ellipse cx="116" cy="264" rx="22" ry="15" transform="rotate(-10 116 264)" fill="#FCE7F3" stroke="#6B4F4F" stroke-width="3" />
+                    <path d="M108,268 Q116,272 124,267" fill="none" stroke="#6B4F4F" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+                    <ellipse cx="204" cy="264" rx="22" ry="15" transform="rotate(10 204 264)" fill="#FCE7F3" stroke="#6B4F4F" stroke-width="3" />
+                    <path d="M196,267 Q204,272 212,268" fill="none" stroke="#6B4F4F" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+                    <path d="M160,68 C108,68 74,102 72,148 C64,174 60,206 72,232 C84,260 120,274 160,274 C200,274 236,260 248,232 C260,206 256,174 248,148 C246,102 212,68 160,68 Z" fill="url(#glassBodyGrad)" />
+                    <g clip-path="url(#chubbyPigClip)">
+                        <g id="liquidGroup" transform="translate(0, 206)" style="transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                            <path class="liquid-wave-path" d="M-160,72 C-120,62 -80,82 -40,72 C0,62 40,82 80,72 C120,62 160,82 200,72 C240,62 280,82 320,72 C360,62 400,82 440,72 C480,62 520,82 560,72 L560,300 L-160,300 Z" fill="#FCD34D" opacity="0.78" />
+                            <rect x="0" y="74" width="320" height="230" fill="url(#goldLiquidGrad)" />
+                        </g>
+                        <path d="M58,184 Q160,210 262,184 L262,282 L58,282 Z" fill="url(#jerseyStripe)" />
+                        <path d="M62,186 Q160,212 258,186" fill="none" stroke="#1E3A8A" stroke-width="2.2" stroke-opacity="0.45" />
+                        <path d="M64,190 Q160,216 256,190" fill="none" stroke="#DC2626" stroke-width="1.2" stroke-opacity="0.45" />
+                        <line x1="160" y1="201" x2="160" y2="270" stroke="#1E3A8A" stroke-width="1.5" stroke-opacity="0.38" />
+                        <circle cx="160" cy="216" r="3.4" fill="#1E3A8A" opacity="0.65" />
+                        <circle cx="160" cy="233" r="3.4" fill="#1E3A8A" opacity="0.65" />
+                        <circle cx="160" cy="250" r="3.4" fill="#1E3A8A" opacity="0.65" />
+                        <path d="M74,254 Q160,276 246,254" fill="none" stroke="#1E3A8A" stroke-width="3.2" stroke-opacity="0.52" />
+                    </g>
+                    <path d="M160,68 C108,68 74,102 72,148 C64,174 60,206 72,232 C84,260 120,274 160,274 C200,274 236,260 248,232 C260,206 256,174 248,148 C246,102 212,68 160,68 Z" fill="none" stroke="#6B4F4F" stroke-width="3.4" stroke-linejoin="round" />
+                    <path d="M98,118 C86,144 83,174 88,198" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.72" />
+                    <circle cx="96" cy="214" r="3.5" fill="#FFFFFF" opacity="0.7" />
+                    <path d="M226,130 C236,154 238,176 234,196" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.45" />
+                    <ellipse cx="106" cy="156" rx="14" ry="8.5" fill="#F9A8D4" opacity="0.52" />
+                    <ellipse cx="214" cy="156" rx="14" ry="8.5" fill="#F9A8D4" opacity="0.52" />
+                    <circle cx="121" cy="134" r="10.5" fill="#3B2626" />
+                    <circle cx="117.5" cy="130" r="3.8" fill="#FFFFFF" />
+                    <circle cx="124.5" cy="137.5" r="1.8" fill="#FFFFFF" />
+                    <circle cx="199" cy="134" r="10.5" fill="#3B2626" />
+                    <circle cx="195.5" cy="130" r="3.8" fill="#FFFFFF" />
+                    <circle cx="202.5" cy="137.5" r="1.8" fill="#FFFFFF" />
+                    <ellipse cx="160" cy="154" rx="28" ry="19" fill="#FCE7F3" stroke="#6B4F4F" stroke-width="2.6" />
+                    <ellipse cx="151" cy="154" rx="3" ry="5.5" fill="#EC4899" opacity="0.72" />
+                    <ellipse cx="169" cy="154" rx="3" ry="5.5" fill="#EC4899" opacity="0.72" />
+                    <path d="M108,88 C108,42 212,42 212,88 Z" fill="#FFFFFF" stroke="#6B4F4F" stroke-width="3" stroke-linejoin="round" />
+                    <rect x="145" y="48" width="30" height="4.5" rx="2.2" fill="#6B4F4F" opacity="0.7" />
+                    <circle cx="160" cy="72" r="10" fill="#FFFDFD" stroke="#CBD5E1" stroke-width="1.2" />
+                    <path d="M154.5,64.5 Q159,72 154.5,79.5" fill="none" stroke="#DC2626" stroke-width="1.4" stroke-linecap="round" />
+                    <path d="M165.5,64.5 Q161,72 165.5,79.5" fill="none" stroke="#DC2626" stroke-width="1.4" stroke-linecap="round" />
+                    <path d="M104,86 Q160,104 216,86 C206,104 114,104 104,86 Z" fill="#1E3A8A" stroke="#6B4F4F" stroke-width="2.6" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="stats-below">
+                <div id="statTotalText" class="stat-total">Rp0 / Rp9.750.000</div>
+                <div class="stat-meta">
+                    <span id="statPercentText" class="stat-percent">0.0%</span>
+                    <span class="stat-divider"></span>
+                    <span id="statCountText">0 / 52 minggu</span>
+                </div>
+                <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+            </div>
+            <div class="actions-row">
+                <button type="button" id="btnRandom" class="btn btn-primary">Pilih Acak</button>
+                <button type="button" id="btnReset" class="btn btn-outline">Reset</button>
+            </div>
+        </section>
+        <nav class="filter-bar">
+            <button type="button" class="filter-tab active" data-filter="all">Semua</button>
+            <button type="button" class="filter-tab" data-filter="unchecked">Belum</button>
+            <button type="button" class="filter-tab" data-filter="checked">Lunas</button>
+        </nav>
+        <main class="grid-wrapper">
+            <div id="checklistGrid" class="checklist-grid"></div>
+            <div id="emptyState" class="empty-state">Tidak ada kotak pada filter ini.</div>
+        </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <div id="resetModal" class="modal-backdrop">
+        <div class="modal-box">
+            <h2 class="modal-title">Reset Progres?</h2>
+            <p class="modal-desc">Semua minggu yang sudah ditandai akan dikosongkan kembali ke 0.0%.</p>
+            <div class="modal-actions">
+                <button type="button" id="btnCancelReset" class="btn btn-neutral">Batal</button>
+                <button type="button" id="btnConfirmReset" class="btn btn-danger">Ya, Reset</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            "use strict";
+            var STORAGE_KEY = "savings_kawaii_piggy_52_v1";
+            var TOTAL_TARGET = 9750000;
+            var AMOUNTS = [
+                10000, 15000, 25000, 30000, 35000, 45000, 50000, 60000, 65000, 70000,
+                80000, 85000, 95000, 100000, 105000, 115000, 120000, 130000, 135000, 140000,
+                150000, 155000, 165000, 170000, 175000, 185000, 190000, 200000, 205000, 210000,
+                220000, 225000, 235000, 240000, 245000, 255000, 260000, 270000, 275000, 280000,
+                290000, 295000, 305000, 310000, 315000, 325000, 330000, 340000, 345000, 350000,
+                360000, 365000
+            ];
+            var ITEMS = AMOUNTS.map(function (amount, idx) { return { id: idx + 1, week: idx + 1, amount: amount }; });
+            var checkedIds = loadProgress();
+            var currentFilter = "all";
+            var toastTimer = null;
+
+            function formatRupiah(num) { return "Rp" + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+            function loadProgress() {
+                try {
+                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (raw) { var parsed = JSON.parse(raw); if (Array.isArray(parsed)) return parsed; }
+                } catch (e) {}
+                return [];
             }
-            65% {
-                transform: translate(-50%, 60px) scale(1) rotate(360deg);
-                opacity: 1;
+            function saveProgress() {
+                try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedIds)); } catch (e) {}
             }
-            82% {
-                transform: translate(-50%, 48px) scale(1.04) rotate(420deg);
-                opacity: 1;
+            function showToast(msg) {
+                var t = document.getElementById("toast"); if (!t) return;
+                t.textContent = msg; t.classList.add("show");
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
             }
-            100% {
-                transform: translate(-50%, 74px) scale(0.6) rotate(500deg);
-                opacity: 0;
+            function spawnCoinDrop() {
+                var layer = document.getElementById("coinDropLayer"); if (!layer) return;
+                var coin = document.createElement("div"); coin.className = "falling-coin"; coin.textContent = "Rp";
+                layer.appendChild(coin);
+                setTimeout(function () { if (coin.parentNode) coin.parentNode.removeChild(coin); }, 820);
             }
-        }
-
-        /* Stats Directly Below Piggy Bank */
-        .stats-below {
-            width: 100%;
-            max-width: 420px;
-            text-align: center;
-            margin-top: 6px;
-            padding: 14px 16px;
-            background-color: var(--bg-subtle);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-lg);
-        }
-
-        .stat-total {
-            font-size: 19px;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: -0.01em;
-        }
-
-        .stat-meta {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 6px;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-
-        .stat-percent {
-            color: var(--amber-dark);
-            background-color: #FEF3C7;
-            padding: 2px 10px;
-            border-radius: 999px;
-            border: 1px solid #FDE68A;
-        }
-
-        .stat-divider {
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background-color: #D6C3B8;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 9px;
-            background-color: #EBDED3;
-            border-radius: 999px;
-            overflow: hidden;
-            margin-top: 10px;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #FCD34D, #F59E0B, #D97706);
-            border-radius: 999px;
-            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        /* Action Buttons */
-        .actions-row {
-            width: 100%;
-            max-width: 420px;
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .btn {
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 700;
-            border-radius: var(--radius-md);
-            padding: 12px 16px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: transform 0.12s ease, background-color 0.15s ease;
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-primary {
-            background-color: var(--outline);
-            color: #FFFFFF;
-        }
-
-        .btn-primary:hover {
-            background-color: #5A4141;
-        }
-
-        .btn-outline {
-            background-color: var(--bg-card);
-            color: var(--text-muted);
-            border: 1.5px solid var(--border);
-        }
-
-        .btn-outline:hover {
-            color: var(--danger);
-            border-color: #FECACA;
-            background-color: #FEF2F2;
-        }
-
-        /* Filter Tabs */
-        .filter-bar {
-            background-color: var(--bg-card);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 6px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .filter-tab {
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 9px 8px;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        .filter-tab.active {
-            background-color: var(--outline);
-            color: #FFFFFF;
-        }
-
-        /* Checklist Grid */
-        .grid-wrapper {
-            background-color: var(--bg-card);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-xl);
-            padding: 14px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .checklist-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        @media (min-width: 540px) {
-            .checklist-grid {
-                grid-template-columns: repeat(3, 1fr);
+            function updateSummary() {
+                var totalSaved = 0;
+                for (var i = 0; i < ITEMS.length; i++) {
+                    if (checkedIds.indexOf(ITEMS[i].id) !== -1) totalSaved += ITEMS[i].amount;
+                }
+                var percent = Math.min(100, (totalSaved / TOTAL_TARGET) * 100);
+                document.getElementById("statTotalText").textContent = formatRupiah(totalSaved) + " / " + formatRupiah(TOTAL_TARGET);
+                document.getElementById("statPercentText").textContent = percent.toFixed(1) + "%";
+                document.getElementById("statCountText").textContent = checkedIds.length + " / 52 minggu";
+                document.getElementById("progressFill").style.width = percent.toFixed(1) + "%";
+                var liquidGroup = document.getElementById("liquidGroup");
+                if (liquidGroup) liquidGroup.setAttribute("transform", "translate(0, " + (206 * (1 - percent / 100)).toFixed(1) + ")");
             }
-        }
-
-        @media (min-width: 780px) {
-            .checklist-grid {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 12px;
+            function renderGrid() {
+                var grid = document.getElementById("checklistGrid");
+                var empty = document.getElementById("emptyState");
+                var filtered = ITEMS.filter(function (item) {
+                    var c = checkedIds.indexOf(item.id) !== -1;
+                    return currentFilter === "unchecked" ? !c : currentFilter === "checked" ? c : true;
+                });
+                if (filtered.length === 0) { grid.innerHTML = ""; empty.style.display = "block"; return; }
+                empty.style.display = "none";
+                var html = "";
+                for (var i = 0; i < filtered.length; i++) {
+                    var item = filtered[i], isChecked = checkedIds.indexOf(item.id) !== -1;
+                    var icon = isChecked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : "";
+                    html += '<button type="button" class="week-card' + (isChecked ? " checked" : "") + '" data-id="' + item.id + '"><div class="card-top"><span class="week-label">M' + item.week + '</span><span class="check-circle">' + icon + '</span></div><div class="amount-text">' + formatRupiah(item.amount) + '</div></button>';
+                }
+                grid.innerHTML = html;
             }
-        }
-
-        .week-card {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 100%;
-            background-color: #FCF9F5;
-            border: 2px solid var(--border);
-            border-radius: 16px;
-            padding: 12px;
-            text-align: left;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 8px;
-            transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .week-card:active {
-            transform: scale(0.96);
-        }
-
-        .week-card.checked {
-            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
-            border-color: #F59E0B;
-            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.18);
-        }
-
-        .week-card.highlight {
-            animation: cardPulse 0.85s ease 2;
-        }
-
-        @keyframes cardPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
-            50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
-        }
-
-        .card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-        }
-
-        .week-label {
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-muted);
-            letter-spacing: 0.02em;
-        }
-
-        .week-card.checked .week-label {
-            color: #92400E;
-        }
-
-        .check-circle {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 2px solid #D6C3B8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #FFFFFF;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
-        }
-
-        .week-card.checked .check-circle {
-            background-color: #D97706;
-            border-color: #B45309;
-            color: #FFFFFF;
-        }
-
-        .amount-text {
-            font-size: 15
+            function toggleWeek(id) {
+                var idx = checkedIds.indexOf(id), item = ITEMS[id - 1]; if (!item) return;
+                if (idx === -1) {
+                    checkedIds.push(id); spawnCoinDrop();
+                    showToast(checkedIds.length === 52 ? "Selamat! Target Rp9.750.000 tercapai!" : "M" + item.week + " (" + formatRupiah(item.amount) + ") masuk celengan");
+                } else { checkedIds.splice(idx, 1); showToast("Batal menandai M" + item.week); }
+                saveProgress(); renderGrid(); updateSummary();
+            }
+            function pickRandomWeek() {
+                var unchecked = ITEMS.filter(function (i) { return checkedIds.indexOf(i.id) === -1; });
+                if (unchecked.length === 0) { showToast("Semua 52 minggu sudah lunas!"); return; }
+                var picked = unchecked[Math.floor(Math.random() * unchecked.length)];
+                checkedIds.push(picked.id); saveProgress(); spawnCoinDrop();
+                if (currentFilter === "unchecked") setFilter("all"); else renderGrid();
+                updateSummary();
+                var card = document.querySelector('.week-card[data-id="' + picked.id + '"]');
+                if (card) { card.classList.add("highlight"); card.scrollIntoView({ behavior: "smooth", block: "center" }); }
+                showToast("Terpilih: M" + picked.week + " (" + formatRupiah(picked.amount) + ")");
+            }
+            function setFilter(f) {
+                currentFilter = f;
+                document.querySelectorAll(".filter-tab").forEach(function (t) {
+                    t.classList.toggle("active", t.getAttribute("data-filter") === f);
+                });
+                renderGrid();
+            }
+            document.getElementById("checklistGrid").addEventListener("click", function (e) {
+                var card = e.target.closest(".week-card");
+                if (card) toggleWeek(parseInt(card.getAttribute("data-id"), 10));
+            });
+            document.querySelectorAll(".filter-tab").forEach(function (t) {
+                t.addEventListener("click", function () { setFilter(this.getAttribute("data-filter")); });
+            });
+            document.getElementById("btnRandom").addEventListener("click", pickRandomWeek);
+            document.getElementById("btnReset").addEventListener("click", function () { document.getElementById("resetModal").classList.add("open"); });
+            document.getElementById("btnCancelReset").addEventListener("click", function () { document.getElementById("resetModal").classList.remove("open"); });
+            document.getElementById("btnConfirmReset").addEventListener("click", function () {
+                checkedIds = []; saveProgress(); renderGrid(); updateSummary();
+                document.getElementById("resetModal").classList.remove("open");
+                showToast("Progres berhasil direset ke 0.0%");
+            });
+            renderGrid(); updateSummary();
+        })();
+    </script>
+</body>
+</html>
